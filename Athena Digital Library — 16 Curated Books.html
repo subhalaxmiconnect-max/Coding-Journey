@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Athena Digital Library — 16 Curated Books</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar for reader & smooth transitions */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.65); }
+    .book-spine {
+      box-shadow: inset 6px 0 12px rgba(0, 0, 0, 0.22), 0 8px 20px -6px rgba(15, 23, 42, 0.25);
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 font-sans antialiased">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="library" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg font-bold tracking-tight truncate">Athena Digital Library</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">16 Open-Access Books • Read Online or Download</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="savedShelfQuickBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <i data-lucide="bookmark" class="w-4 h-4 text-amber-500"></i>
+          <span class="hidden sm:inline">Saved</span>
+          <span id="savedCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">0</span>
+        </button>
+
+        <button id="themeToggleBtn" type="button" aria-label="Toggle dark mode" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+          <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Stats Banner -->
+  <section class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-indigo-100 backdrop-blur-sm mb-3">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Curated Open-Access Collection
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+            Explore Knowledge, Life, Coding &amp; Business
+          </h2>
+          <p class="text-sm sm:text-base text-indigo-100/90 leading-relaxed">
+            Click any book title to open the interactive online reader, customize typography, or download a formatted copy directly to your device.
+          </p>
+        </div>
+
+        <!-- Quick Metrics -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-3 text-center">
+            <div class="text-xl sm:text-2xl font-bold">16</div>
+            <div class="text-xs text-indigo-100/80">Total Books</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-3 text-center">
+            <div class="text-xl sm:text-2xl font-bold">4</div>
+            <div class="text-xs text-indigo-100/80">Categories</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-3 text-center">
+            <div id="downloadCountStat" class="text-xl sm:text-2xl font-bold">0</div>
+            <div class="text-xs text-indigo-100/80">Downloads</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Search, Sort & Category Controls -->
+    <div class="flex flex-col gap-4 mb-8">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search by book title, author, language, or topic..."
+            class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+          />
+          <button id="clearSearchBtn" type="button" aria-label="Clear search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <label for="sortSelect" class="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">Sort by:</label>
+          <select id="sortSelect" class="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+            <option value="default">Featured Order</option>
+            <option value="title-asc">Title (A–Z)</option>
+            <option value="author-asc">Author (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- Results Header -->
+    <div class="flex items-center justify-between mb-4">
+      <p id="resultsSummary" class="text-sm text-slate-600 dark:text-slate-400 font-medium">Showing 16 of 16 books</p>
+      <button id="resetFiltersBtn" type="button" class="hidden text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+        Reset all filters
+      </button>
+    </div>
+
+    <!-- Book Grid -->
+    <div id="booksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+      <div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-400">
+        <i data-lucide="book-x" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-base font-semibold mb-1">No matching books found</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Try adjusting your search keywords or switching categories.</p>
+      <button id="emptyResetBtn" type="button" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition">
+        Show All 16 Books
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span>Athena Digital Library • Built with HTML, Tailwind CSS &amp; JavaScript</span>
+      <span>Public Domain &amp; Open-Access Educational Collection</span>
+    </div>
+  </footer>
+
+  <!-- Book Reader & Download Modal -->
+  <div id="readerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalBookTitle">
+    <div id="modalContainer" class="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 w-full max-w-5xl max-h-[94vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden transition-colors duration-200">
+
+      <!-- Modal Top Bar -->
+      <div class="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start sm:items-center justify-between gap-4 shrink-0">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="modalCategoryBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+            <span id="modalMetaInfo" class="text-xs text-slate-500 dark:text-slate-400"></span>
+          </div>
+          <h2 id="modalBookTitle" class="text-lg sm:text-xl font-bold truncate"></h2>
+          <p id="modalBookAuthor" class="text-sm text-slate-600 dark:text-slate-400"></p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="modalBookmarkBtn" type="button" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Bookmark book">
+            <i data-lucide="bookmark" class="w-4 h-4"></i>
+          </button>
+          <button id="closeModalBtn" type="button" aria-label="Close reader" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Download & External Source Action Bar -->
+      <div class="px-4 sm:px-6 py-3 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="downloadTxtBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition shadow-sm">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            Download (.TXT)
+          </button>
+          <button id="downloadHtmlBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm">
+            <i data-lucide="file-code" class="w-3.5 h-3.5"></i>
+            Download Offline (.HTML)
+          </button>
+          <a id="externalSourceLink" href="https://www.gutenberg.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 transition">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            Official Free Edition
+          </a>
+        </div>
+
+        <!-- Reader Typography & Theme Controls -->
+        <div class="flex items-center gap-2">
+          <div class="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5">
+            <button id="fontDecreaseBtn" type="button" class="px-2 py-1 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 rounded" title="Decrease font size">A-</button>
+            <span id="fontSizeLabel" class="px-2 text-xs text-slate-500 dark:text-slate-400">16px</span>
+            <button id="fontIncreaseBtn" type="button" class="px-2 py-1 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 rounded" title="Increase font size">A+</button>
+          </div>
+
+          <div class="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5 text-xs">
+            <button type="button" data-reader-theme="light" class="reader-theme-btn px-2 py-1 rounded font-medium">Light</button>
+            <button type="button" data-reader-theme="sepia" class="reader-theme-btn px-2 py-1 rounded font-medium">Sepia</button>
+            <button type="button" data-reader-theme="dark" class="reader-theme-btn px-2 py-1 rounded font-medium">Dark</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reading Progress Bar -->
+      <div class="h-1 bg-slate-200 dark:bg-slate-800 w-full shrink-0">
+        <div id="readingProgressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 33%"></div>
+      </div>
+
+      <!-- Reader Body: Chapter Sidebar + Content -->
+      <div class="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden">
+        <!-- Chapter Navigation -->
+        <aside class="w-full md:w-64 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 p-3 sm:p-4 overflow-y-auto shrink-0">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Chapters</h3>
+          <div id="chapterList" class="flex md:flex-col gap-1.5 overflow-x-auto md:overflow-x-visible">
+            <!-- Populated dynamically -->
+          </div>
+        </aside>
+
+        <!-- Reader Content Pane -->
+        <div id="readerPane" class="flex-1 overflow-y-auto p-5 sm:p-8 transition-colors duration-200">
+          <div class="max-w-2xl mx-auto">
+            <div id="chapterLabel" class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1"></div>
+            <h3 id="chapterTitle" class="text-xl sm:text-2xl font-bold mb-4 font-serif"></h3>
+            <div id="chapterBody" class="space-y-4 leading-relaxed font-serif">
+              <!-- Chapter paragraphs -->
+            </div>
+
+            <!-- Chapter Footer Navigation -->
+            <div class="mt-8 pt-6 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-4">
+              <button id="prevChapterBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                Previous
+              </button>
+              <span id="chapterCounter" class="text-xs font-medium opacity-75"></span>
+              <button id="nextChapterBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 disabled:pointer-events-none transition">
+                Next
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CURATED 16-BOOK CATALOG (4 Categories x 4 Books = 16 Books)
+    // =========================================================================
+    const BOOKS = [
+      // --- KNOWLEDGEABLE (4) ---
+      {
+        id: "relativity",
+        title: "Relativity: The Special and General Theory",
+        author: "Albert Einstein",
+        category: "Knowledgeable",
+        year: "1916",
+        readTime: "45 min",
+        tags: ["Physics", "Space-Time", "Science"],
+        gradient: "from-blue-600 to-indigo-800",
+        badgeClass: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",
+        officialUrl: "https://www.gutenberg.org/ebooks/5001",
+        synopsis: "Einstein's accessible explanation of special and general relativity written for readers interested in the theory from a scientific and philosophical standpoint.",
+        chapters: [
+          {
+            title: "Chapter 1: Physical Meaning of Geometrical Propositions",
+            paragraphs: [
+              "Geometry begins with intuitive concepts such as points, straight lines, and planes, which we connect with rigid rods and light rays in the physical world. When we assert that two marks on a rigid body remain at a constant distance regardless of position or orientation, we are making a physical statement about nature.",
+              "Classical mechanics assumed that space forms a fixed Euclidean stage and that time flows uniformly for every observer. Yet when we measure lengths and durations using physical signals, our definitions must be grounded in actual experiments rather than abstract assumptions."
+            ]
+          },
+          {
+            title: "Chapter 2: The Relativity of Simultaneity",
+            paragraphs: [
+              "Imagine a long train moving at constant velocity along an embankment while lightning strikes two distant points A and B. An observer standing midway on the embankment sees both flashes at the exact same instant and concludes the strikes were simultaneous.",
+              "However, a passenger seated midway on the moving train is traveling toward the flash from B and away from the flash from A. Because the speed of light in vacuum is constant for all observers, the passenger perceives flash B before flash A. Events that are simultaneous with respect to one reference body are not simultaneous with respect to another."
+            ]
+          },
+          {
+            title: "Chapter 3: General Relativity and Curved Spacetime",
+            paragraphs: [
+              "Special relativity applies to reference frames moving at uniform velocity, but nature also exhibits acceleration and gravitation. Einstein's equivalence principle reveals that an observer inside a closed chest cannot distinguish between a uniform gravitational field and uniform upward acceleration.",
+              "Extending this insight leads to general relativity: matter and energy tell spacetime how to curve, and curved spacetime tells matter how to move. Gravity is not an invisible tether pulling across empty space, but the geometry of the universe itself."
+            ]
+          }
+        ]
+      },
+      {
+        id: "the-republic",
+        title: "The Republic",
+        author: "Plato",
+        category: "Knowledgeable",
+        year: "c. 375 BCE",
+        readTime: "60 min",
+        tags: ["Philosophy", "Justice", "Ethics"],
+        gradient: "from-violet-600 to-purple-900",
+        badgeClass: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",
+        officialUrl: "https://www.gutenberg.org/ebooks/55201",
+        synopsis: "Plato's foundational Socratic dialogue examining the nature of justice, the structure of an ideal society, and the pursuit of philosophical truth.",
+        chapters: [
+          {
+            title: "Chapter 1: What Is Justice?",
+            paragraphs: [
+              "In the opening dialogue, Socrates and his companions debate the meaning of justice. Cephalus suggests justice is speaking the truth and paying one's debts, while Thrasymachus argues cynically that justice is merely the advantage of the stronger.",
+              "Socrates dismantles each incomplete definition by showing that true craft and leadership aim at the well-being of those served, not the selfish gain of the ruler. Justice must be something intrinsically valuable—good both for its own sake and for its consequences."
+            ]
+          },
+          {
+            title: "Chapter 2: Harmony of the Soul and City",
+            paragraphs: [
+              "To see justice more clearly, Socrates proposes examining it on a larger scale: the ideal city. A healthy society balances three classes—producers, guardians, and philosopher-rulers—each performing the role suited to its nature.",
+              "Mirroring the city, the human soul has three parts: appetite, spirit, and reason. Inner justice arises when reason guides spirit and appetite in harmony, preventing internal conflict and impulsiveness."
+            ]
+          },
+          {
+            title: "Chapter 3: The Allegory of the Cave",
+            paragraphs: [
+              "Plato illustrates the journey of education through prisoners chained inside a dark cave, watching shadows cast on a wall by a fire behind them. To the prisoners, these fleeting shadows are the whole of reality.",
+              "When one prisoner is freed and ascends into the sunlight, the brightness initially blinds him before revealing the true world. Education is not pouring knowledge into an empty vessel, but turning the soul's eye toward the light of reason and truth."
+            ]
+          }
+        ]
+      },
+      {
+        id: "origin-of-species",
+        title: "On the Origin of Species",
+        author: "Charles Darwin",
+        category: "Knowledgeable",
+        year: "1859",
+        readTime: "55 min",
+        tags: ["Biology", "Evolution", "Natural Science"],
+        gradient: "from-cyan-600 to-teal-800",
+        badgeClass: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",
+        officialUrl: "https://www.gutenberg.org/ebooks/8205",
+        synopsis: "Darwin's landmark scientific work presenting evidence that species evolve over generations through the mechanism of natural selection.",
+        chapters: [
+          {
+            title: "Chapter 1: Variation Under Domestication & Nature",
+            paragraphs: [
+              "Darwin begins with a familiar observation: breeders of pigeons, dogs, and crops produce dramatic differences within a single species by selectively breeding individuals with desirable traits.",
+              "In nature, every organism also exhibits slight heritable variations. No two individuals in a population are completely identical, providing the raw material upon which environmental pressures can act over vast spans of time."
+            ]
+          },
+          {
+            title: "Chapter 2: The Struggle for Existence",
+            paragraphs: [
+              "Organisms reproduce at geometric rates that far exceed the available supply of food, shelter, and space. Even a slow-breeding species would quickly cover the globe if every offspring survived.",
+              "Because resources are finite, organisms face a continuous struggle for existence—against predators, climate, disease, and competition with their own kind."
+            ]
+          },
+          {
+            title: "Chapter 3: Natural Selection",
+            paragraphs: [
+              "Any variation that gives an individual even a slight advantage in surviving and reproducing is more likely to be passed on to its offspring. Over countless generations, this preservation of favorable traits—natural selection—shapes complex adaptations.",
+              "From a single common ancestor, lineages branch outward like a great tree of life, filling diverse ecological niches and explaining both the unity and astonishing variety of living organisms."
+            ]
+          }
+        ]
+      },
+      {
+        id: "problems-of-philosophy",
+        title: "The Problems of Philosophy",
+        author: "Bertrand Russell",
+        category: "Knowledgeable",
+        year: "1912",
+        readTime: "40 min",
+        tags: ["Epistemology", "Logic", "Philosophy"],
+        gradient: "from-sky-600 to-blue-900",
+        badgeClass: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",
+        officialUrl: "https://www.gutenberg.org/ebooks/59391",
+        synopsis: "A lucid introduction to philosophical inquiry exploring perception, induction, knowledge by acquaintance, and the value of critical thinking.",
+        chapters: [
+          {
+            title: "Chapter 1: Appearance and Reality",
+            paragraphs: [
+              "Look closely at a wooden table: its color shifts under different lighting, its shape appears rectangular from above yet distorted from an angle, and its texture feels smooth to the hand yet rough under a microscope.",
+              "Russell distinguishes between immediate sense-data (the patches of color and tactile sensations we directly experience) and the physical object itself, showing why even ordinary objects invite deep philosophical questioning."
+            ]
+          },
+          {
+            title: "Chapter 2: On Induction",
+            paragraphs: [
+              "We expect the sun to rise tomorrow because it has risen every day in recorded history. Yet past regularity does not logically guarantee future outcomes—after all, a chicken fed every morning by a farmer eventually meets an unexpected end.",
+              "Science and everyday reasoning rely on the principle of induction: the more frequently two things are found together without exception, the more probable it is that they will be found together in the next instance."
+            ]
+          },
+          {
+            title: "Chapter 3: The Value of Philosophy",
+            paragraphs: [
+              "Unlike engineering or medicine, philosophy rarely delivers final, universally agreed answers. Its true value lies precisely in its uncertainty: it enlarges our imagination and frees us from the tyranny of unexamined prejudice.",
+              "By contemplating great questions impartially, the mind becomes less trapped in narrow self-interest and more open to wonder, clarity, and intellectual humility."
+            ]
+          }
+        ]
+      },
+
+      // --- LIFE RELATED (4) ---
+      {
+        id: "meditations",
+        title: "Meditations",
+        author: "Marcus Aurelius",
+        category: "Life Related",
+        year: "c. 170 CE",
+        readTime: "35 min",
+        tags: ["Stoicism", "Resilience", "Mindset"],
+        gradient: "from-amber-500 to-orange-700",
+        badgeClass: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
+        officialUrl: "https://www.gutenberg.org/files/15877/15877-h/15877-h.htm",
+        synopsis: "The private journals of Roman Emperor Marcus Aurelius, offering timeless Stoic wisdom on self-discipline, gratitude, and calm under pressure.",
+        chapters: [
+          {
+            title: "Chapter 1: Control What Is Yours",
+            paragraphs: [
+              "You have power over your mind—not outside events. Realize this, and you will find strength. When faced with setbacks, criticism, or delays, separate what depends on your own choices from what lies outside your control.",
+              "Waste no more time arguing about what a good person should be. Be one. Start each morning by reminding yourself that you will encounter difficult people, and meet them with patience rather than anger."
+            ]
+          },
+          {
+            title: "Chapter 2: The Obstacle Is the Way",
+            paragraphs: [
+              "A blazing fire makes flame and brightness out of everything that is thrown into it. In the same way, a disciplined mind turns every impediment into raw material for growth and character.",
+              "Do not let the future disturb you. You will meet it, if you have to, with the same weapons of reason which today arm you against the present."
+            ]
+          },
+          {
+            title: "Chapter 3: Present Moment & Perspective",
+            paragraphs: [
+              "Confine yourself to the present. Neither the past nor the future can be taken from you—only this moment is yours to act upon with integrity and kindness.",
+              "Look at the vastness of time and the cosmos: how brief is human fame, and how precious is a tranquil, purposeful life lived in harmony with others."
+            ]
+          }
+        ]
+      },
+      {
+        id: "how-to-live-24-hours",
+        title: "How to Live on 24 Hours a Day",
+        author: "Arnold Bennett",
+        category: "Life Related",
+        year: "1910",
+        readTime: "25 min",
+        tags: ["Time Management", "Habits", "Productivity"],
+        gradient: "from-rose-500 to-pink-700",
+        badgeClass: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
+        officialUrl: "https://www.gutenberg.org/ebooks/22453",
+        synopsis: "A witty, practical guide to reclaiming your evenings and mornings so work does not consume your entire life.",
+        chapters: [
+          {
+            title: "Chapter 1: The Daily Miracle of Time",
+            paragraphs: [
+              "Time is the most democratic resource in existence: every morning, your account is credited with exactly twenty-four hours—never more, never less—regardless of wealth or status.",
+              "Most people treat their eight hours of work as their real life and drift through the remaining sixteen hours in passive fatigue. Yet those sixteen hours hold the key to personal growth."
+            ]
+          },
+          {
+            title: "Chapter 2: Start Small with Ninety Minutes",
+            paragraphs: [
+              "Bennett warns against grandiose New Year's resolutions that collapse in a week. Instead, carve out just ninety minutes three evenings a week dedicated to deliberate learning, reading, or reflection.",
+              "Guard that time fiercely. Do not let trivial distractions erode your focus, and build the habit gradually until self-cultivation feels effortless."
+            ]
+          },
+          {
+            title: "Chapter 3: Training the Mind",
+            paragraphs: [
+              "Your mind is like a restless servant—left untrained, it wanders endlessly over worries and trivia. Practice concentrating on a single subject during your daily commute or morning walk.",
+              "When you read, read actively: pause to reflect, question the author's ideas, and connect them to your own life."
+            ]
+          }
+        ]
+      },
+      {
+        id: "as-a-man-thinketh",
+        title: "As a Man Thinketh",
+        author: "James Allen",
+        category: "Life Related",
+        year: "1903",
+        readTime: "20 min",
+        tags: ["Mindset", "Character", "Self-Growth"],
+        gradient: "from-orange-500 to-red-700",
+        badgeClass: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
+        officialUrl: "http://www.gutenberg.org/ebooks/author/1483?sort_order=title",
+        synopsis: "A concise classic exploring how our habitual thoughts shape our character, circumstances, health, and purpose.",
+        chapters: [
+          {
+            title: "Chapter 1: Thought and Character",
+            paragraphs: [
+              "A person is literally what they think, their character being the complete sum of all their thoughts. Just as a plant springs from a seed, every deliberate action blossoms from the hidden seeds of thought.",
+              "Circumstances do not make a person; they reveal them. By tending the garden of your mind—weeding out envy, fear, and bitterness—you transform your inner and outer life."
+            ]
+          },
+          {
+            title: "Chapter 2: Thought and Purpose",
+            paragraphs: [
+              "Until thought is linked with purpose, there is no intelligent accomplishment. Drift without a central aim invites anxiety and wasted effort.",
+              "Conceive a legitimate, worthy goal in your heart, focus your energy steadily upon it, and treat each failure as a stepping-stone to mastery."
+            ]
+          },
+          {
+            title: "Chapter 3: Serenity",
+            paragraphs: [
+              "Calmness of mind is one of the beautiful jewels of wisdom. It is the result of long and patient effort in self-control.",
+              "The serene person understands how thought operates, remains steady amidst turbulence, and brings clarity to everyone around them."
+            ]
+          }
+        ]
+      },
+      {
+        id: "self-reliance",
+        title: "Essays (Self-Reliance)",
+        author: "Ralph Waldo Emerson",
+        category: "Life Related",
+        year: "1841",
+        readTime: "30 min",
+        tags: ["Individuality", "Courage", "Philosophy"],
+        gradient: "from-yellow-500 to-amber-700",
+        badgeClass: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
+        officialUrl: "https://www.gutenberg.org/ebooks/16643.txt.utf-8",
+        synopsis: "Emerson's inspiring call to trust your own convictions, resist blind conformity, and live with authentic originality.",
+        chapters: [
+          {
+            title: "Chapter 1: Trust Thyself",
+            paragraphs: [
+              "To believe your own thought, to believe that what is true for you in your private heart is true for all—that is genius. Often we dismiss our best ideas simply because they are ours, only to hear them praised when spoken by someone famous.",
+              "Envy is ignorance; imitation is suicide. You must accept the place, time, and work that are uniquely yours and bring your full sincerity to them."
+            ]
+          },
+          {
+            title: "Chapter 2: Nonconformity and Integrity",
+            paragraphs: [
+              "Society everywhere is in conspiracy against the independence of each of its members. It prizes conformity above courage.",
+              "Whoso would be a person must be a nonconformist. Nothing is at last sacred but the integrity of your own mind."
+            ]
+          },
+          {
+            title: "Chapter 3: Beyond Foolish Consistency",
+            paragraphs: [
+              "A foolish consistency is the hobgoblin of little minds. Do not fear contradicting what you thought yesterday if new truth has widened your horizon today.",
+              "Speak what you think now in hard words, and tomorrow speak what tomorrow thinks—growth requires the courage to evolve."
+            ]
+          }
+        ]
+      },
+
+      // --- CODING LANGUAGES (4) ---
+      {
+        id: "eloquent-javascript",
+        title: "Eloquent JavaScript (4th Edition)",
+        author: "Marijn Haverbeke",
+        category: "Coding Languages",
+        year: "2024",
+        readTime: "90 min",
+        tags: ["JavaScript", "Web Dev", "DOM & Async"],
+        gradient: "from-emerald-500 to-teal-800",
+        badgeClass: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
+        officialUrl: "https://eloquentjavascript.net/",
+        synopsis: "A modern introduction to JavaScript covering language fundamentals, higher-order functions, async programming, and browser DOM mastery.",
+        chapters: [
+          {
+            title: "Chapter 1: Values, Types & Functions",
+            paragraphs: [
+              "Inside a computer's memory, everything is bits—yet JavaScript organizes them into numbers, strings, booleans, objects, and functions. Understanding how values behave and how bindings point to them is the bedrock of clean code.",
+              "Functions are first-class values in JavaScript. You can pass them as arguments, return them from other functions, and build expressive abstractions like map, filter, and reduce."
+            ]
+          },
+          {
+            title: "Chapter 2: The Document Object Model (DOM)",
+            paragraphs: [
+              "When a browser loads an HTML page, it builds a live tree of nodes called the DOM. JavaScript can query elements, update text, toggle CSS classes, and create new nodes dynamically in response to user actions.",
+              "Event-driven programming lets your interface respond instantaneously to clicks, keystrokes, and form submissions without reloading the page."
+            ]
+          },
+          {
+            title: "Chapter 3: Asynchronous JavaScript",
+            paragraphs: [
+              "Network requests and timers take time, and blocking the main thread would freeze the user interface. JavaScript solves this with an event loop, Promises, and async/await syntax.",
+              "By handling resolved values and catching errors cleanly with try/catch, you can build responsive web applications that stay fluid under real-world conditions."
+            ]
+          }
+        ]
+      },
+      {
+        id: "think-python",
+        title: "Think Python (2nd Edition)",
+        author: "Allen B. Downey",
+        category: "Coding Languages",
+        year: "2015",
+        readTime: "75 min",
+        tags: ["Python", "Algorithms", "Computer Science"],
+        gradient: "from-teal-500 to-cyan-800",
+        badgeClass: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
+        officialUrl: "https://greenteapress.com/wp/think-python-2e/",
+        synopsis: "Teaches Python from first principles while cultivating the problem-solving mindset of a computer scientist.",
+        chapters: [
+          {
+            title: "Chapter 1: The Way of the Program",
+            paragraphs: [
+              "The single most important skill for a computer scientist is problem solving: formulating problems clearly, thinking creatively about solutions, and expressing them precisely in code.",
+              "Debugging is an experimental science. When a program behaves unexpectedly, form a hypothesis, test one small change at a time, and observe the result."
+            ]
+          },
+          {
+            title: "Chapter 2: Data Structures — Lists & Dictionaries",
+            paragraphs: [
+              "Python's built-in lists store ordered sequences, while dictionaries map unique keys to values in near-constant lookup time. Choosing the right data structure often turns a slow script into an elegant, fast solution.",
+              "List comprehensions and dictionary iterations allow you to transform datasets concisely without sacrificing readability."
+            ]
+          },
+          {
+            title: "Chapter 3: Functions, Recursion & Classes",
+            paragraphs: [
+              "Breaking complex tasks into small, single-purpose functions makes code easier to test and reuse. Recursion solves self-similar problems by reducing them to a base case.",
+              "Object-oriented programming bundles data and behavior into classes, modeling real-world entities cleanly as your codebase grows."
+            ]
+          }
+        ]
+      },
+      {
+        id: "byte-of-python",
+        title: "A Byte of Python",
+        author: "Swaroop C H",
+        category: "Coding Languages",
+        year: "2013",
+        readTime: "50 min",
+        tags: ["Python", "Beginner Friendly", "Scripting"],
+        gradient: "from-green-500 to-emerald-800",
+        badgeClass: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
+        officialUrl: "https://python.swaroopch.com/",
+        synopsis: "A clear, hands-on Python tutorial designed for beginners and programmers transitioning from other languages.",
+        chapters: [
+          {
+            title: "Chapter 1: First Steps & Indentation",
+            paragraphs: [
+              "Python is famous for its clean, readable syntax. Instead of curly braces, Python uses consistent indentation to define code blocks—meaning well-formatted code is built right into the language.",
+              "Start with the interactive interpreter to test expressions, strings, and variables immediately before writing reusable .py scripts."
+            ]
+          },
+          {
+            title: "Chapter 2: Control Flow & Modules",
+            paragraphs: [
+              "Using if/elif/else statements, for loops, and while loops, you can direct how your program reacts to changing inputs. Keep conditions simple and clear.",
+              "Python's standard library provides ready-made modules for math, dates, file paths, and JSON—so you never have to reinvent the wheel."
+            ]
+          },
+          {
+            title: "Chapter 3: File I/O & Exception Handling",
+            paragraphs: [
+              "Real-world programs read and write files. Using Python's 'with open(...)' context manager ensures files are safely closed even if an error occurs.",
+              "Wrap risky operations in try/except blocks so your program handles missing files or invalid user input gracefully instead of crashing."
+            ]
+          }
+        ]
+      },
+      {
+        id: "pro-git",
+        title: "Pro Git (2nd Edition)",
+        author: "Scott Chacon & Ben Straub",
+        category: "Coding Languages",
+        year: "2014",
+        readTime: "65 min",
+        tags: ["Git", "Version Control", "DevOps"],
+        gradient: "from-slate-700 to-zinc-900",
+        badgeClass: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
+        officialUrl: "https://git-scm.com/book/en/v2",
+        synopsis: "The official comprehensive guide to Git—from basic commits and branching to rebasing, remotes, and team workflows.",
+        chapters: [
+          {
+            title: "Chapter 1: Snapshots, Not Diffs",
+            paragraphs: [
+              "Unlike older version control systems that store file-by-file deltas, Git thinks of its data like a stream of snapshots. Every time you commit, Git takes a picture of what all your files look like at that moment.",
+              "Nearly every operation in Git is local, making branching, inspecting history, and reverting mistakes blazingly fast."
+            ]
+          },
+          {
+            title: "Chapter 2: Branching & Merging",
+            paragraphs: [
+              "Git's killer feature is its lightweight branching model. Creating a feature branch is just writing a 41-byte pointer to a commit—encouraging developers to experiment safely.",
+              "When your feature is tested and ready, merging or rebasing integrates your work cleanly back into the main branch."
+            ]
+          },
+          {
+            title: "Chapter 3: Collaboration with Remotes",
+            paragraphs: [
+              "Remote repositories let distributed teams share commits via push, fetch, and pull workflows. Always fetch and inspect changes before merging when collaborating on shared branches.",
+              "Writing clear, descriptive commit messages turns your repository history into living documentation for your future self and teammates."
+            ]
+          }
+        ]
+      },
+
+      // --- BUSINESS RELATED (4) ---
+      {
+        id: "art-of-war",
+        title: "The Art of War",
+        author: "Sun Tzu",
+        category: "Business Related",
+        year: "c. 5th Century BCE",
+        readTime: "30 min",
+        tags: ["Strategy", "Leadership", "Competition"],
+        gradient: "from-purple-600 to-fuchsia-900",
+        badgeClass: "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300",
+        officialUrl: "https://www.gutenberg.org/cache/epub/132/pg132-images.html",
+        synopsis: "Ancient Chinese treatise on strategy and competitive positioning, widely applied in modern business, negotiation, and leadership.",
+        chapters: [
+          {
+            title: "Chapter 1: Laying Plans & Preparation",
+            paragraphs: [
+              "Victorious strategists win first and then go to war, while defeated strategists go to war first and then seek to win. Every venture must be evaluated across leadership, timing, terrain, discipline, and shared purpose.",
+              "In business, thorough market research and clear unit economics before launching are worth far more than heroic improvisation later."
+            ]
+          },
+          {
+            title: "Chapter 2: Winning Without Fighting",
+            paragraphs: [
+              "Supreme excellence consists in breaking resistance without fighting. Direct price wars and head-on battles drain resources from both sides.",
+              "Instead, seek uncontested niches, build asymmetric advantages, and align incentives so partners and customers naturally choose your offering."
+            ]
+          },
+          {
+            title: "Chapter 3: Know Yourself and Your Market",
+            paragraphs: [
+              "If you know the market and know your own capabilities, you need not fear the result of a hundred competitions. Know where your team excels and where blind spots exist.",
+              "Adaptability is the mark of a master strategist: just as water shapes its course according to the ground, an organization must adapt swiftly to changing customer needs."
+            ]
+          }
+        ]
+      },
+      {
+        id: "wealth-of-nations",
+        title: "The Wealth of Nations",
+        author: "Adam Smith",
+        category: "Business Related",
+        year: "1776",
+        readTime: "70 min",
+        tags: ["Economics", "Markets", "Productivity"],
+        gradient: "from-indigo-600 to-purple-900",
+        badgeClass: "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300",
+        officialUrl: "https://www.gutenberg.org/ebooks/38194",
+        synopsis: "Adam Smith's foundational economics classic introducing division of labor, specialization, free markets, and the invisible hand.",
+        chapters: [
+          {
+            title: "Chapter 1: The Division of Labor",
+            paragraphs: [
+              "Smith famously illustrates productivity through a pin factory: one worker performing all steps alone might make twenty pins a day, whereas ten specialized workers dividing the tasks can produce tens of thousands.",
+              "Specialization improves dexterity, saves time lost switching tasks, and sparks tools and automation."
+            ]
+          },
+          {
+            title: "Chapter 2: Exchange and the Extent of the Market",
+            paragraphs: [
+              "Specialization is limited by the size of the market. A small village cannot support a full-time specialist, whereas global trade allows deep expertise to flourish.",
+              "Voluntary exchange happens because both parties value what they receive more than what they give up—creating mutual prosperity."
+            ]
+          },
+          {
+            title: "Chapter 3: Markets and Value Creation",
+            paragraphs: [
+              "When individuals pursue legitimate enterprise in competitive markets, they are led as if by an invisible hand to serve the needs of society—producing goods people actually want at fair prices.",
+              "True national wealth is not hoarded gold, but the productive capacity and standard of living of all citizens."
+            ]
+          }
+        ]
+      },
+      {
+        id: "science-of-getting-rich",
+        title: "The Science of Getting Rich",
+        author: "Wallace D. Wattles",
+        category: "Business Related",
+        year: "1910",
+        readTime: "30 min",
+        tags: ["Wealth", "Value Creation", "Entrepreneurship"],
+        gradient: "from-fuchsia-600 to-rose-800",
+        badgeClass: "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300",
+        officialUrl: "https://dev.gutenberg.org/ebooks/59844",
+        synopsis: "A classic entrepreneurial mindset book emphasizing creative value generation over zero-sum competition.",
+        chapters: [
+          {
+            title: "Chapter 1: Creation Over Competition",
+            paragraphs: [
+              "Wattles argues that lasting prosperity comes from creating new value, not fighting over a fixed pie. Opportunity is not monopolized; new industries and solutions constantly emerge.",
+              "Shift your focus from beating rivals to serving customers better than anyone else."
+            ]
+          },
+          {
+            title: "Chapter 2: Give More in Use Value",
+            paragraphs: [
+              "A timeless rule of ethical business: give every customer more in use value than you take from them in cash value. When every transaction leaves the buyer genuinely better off, reputation and referrals compound.",
+              "Combine clear vision with gratitude and steady, focused execution."
+            ]
+          },
+          {
+            title: "Chapter 3: Efficient Action Today",
+            paragraphs: [
+              "Vision without action is daydreaming; action without vision is drudgery. Do all that can be done today, and do every single task in an efficient, wholehearted manner.",
+              "Success is built by stacking small, high-quality actions day after day."
+            ]
+          }
+        ]
+      },
+      {
+        id: "scientific-management",
+        title: "The Principles of Scientific Management",
+        author: "Frederick Winslow Taylor",
+        category: "Business Related",
+        year: "1911",
+        readTime: "45 min",
+        tags: ["Operations", "Management", "Efficiency"],
+        gradient: "from-violet-700 to-indigo-950",
+        badgeClass: "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300",
+        officialUrl: "https://www.gutenberg.org/ebooks/author/2055",
+        synopsis: "The pioneering work on operational efficiency, workflow measurement, standardization, and data-driven management.",
+        chapters: [
+          {
+            title: "Chapter 1: Replacing Rule-of-Thumb with Data",
+            paragraphs: [
+              "Before modern operations management, most workflows relied on guesswork and tradition. Taylor demonstrated that measuring processes systematically reveals huge hidden waste.",
+              "When work is designed around clear metrics rather than arbitrary habits, both output and worker earnings can rise together."
+            ]
+          },
+          {
+            title: "Chapter 2: Training & Standardization",
+            paragraphs: [
+              "Leaving people to figure out complex processes by trial and error wastes talent. Organizations thrive when they document best practices, provide proper tools, and invest in systematic training.",
+              "Standardization creates a reliable baseline from which continuous improvement becomes possible."
+            ]
+          },
+          {
+            title: "Chapter 3: Shared Responsibility",
+            paragraphs: [
+              "Effective management is not just issuing orders—it is removing bottlenecks, planning workflows carefully, and collaborating closely with the team doing the work.",
+              "Modern lean manufacturing, agile sprints, and operational analytics all trace their roots back to these core principles."
+            ]
+          }
+        ]
+      }
+    ];
+
+    const CATEGORIES = [
+      { id: "All", label: "All Books", icon: "layout-grid" },
+      { id: "Knowledgeable", label: "Knowledgeable", icon: "brain" },
+      { id: "Life Related", label: "Life Related", icon: "heart-handshake" },
+      { id: "Coding Languages", label: "Coding Languages", icon: "code-2" },
+      { id: "Business Related", label: "Business Related", icon: "briefcase" },
+      { id: "Saved", label: "Saved Shelf", icon: "bookmark" }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE HELPERS
+    // =========================================================================
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Ignore storage quota or sandbox restrictions
+      }
+    }
+
+    const state = {
+      activeCategory: "All",
+      searchQuery: "",
+      sortBy: "default",
+      bookmarks: loadStorage("athena_bookmarks", []),
+      downloadsCount: loadStorage("athena_downloads", 0),
+      darkMode: loadStorage("athena_dark_mode", false),
+      activeBookId: null,
+      activeChapterIdx: 0,
+      fontSize: 16,
+      readerTheme: "light"
+    };
+
+    // =========================================================================
+    // 3. DOM ELEMENTS
+    // =========================================================================
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const savedShelfQuickBtn = document.getElementById("savedShelfQuickBtn");
+    const savedCountBadge = document.getElementById("savedCountBadge");
+    const downloadCountStat = document.getElementById("downloadCountStat");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const sortSelect = document.getElementById("sortSelect");
+    const categoryTabs = document.getElementById("categoryTabs");
+    const resultsSummary = document.getElementById("resultsSummary");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+    const booksGrid = document.getElementById("booksGrid");
+    const emptyState = document.getElementById("emptyState");
+    const emptyResetBtn = document.getElementById("emptyResetBtn");
+
+    // Modal Elements
+    const readerModal = document.getElementById("readerModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalBookTitle = document.getElementById("modalBookTitle");
+    const modalBookAuthor = document.getElementById("modalBookAuthor");
+    const modalCategoryBadge = document.getElementById("modalCategoryBadge");
+    const modalMetaInfo = document.getElementById("modalMetaInfo");
+    const modalBookmarkBtn = document.getElementById("modalBookmarkBtn");
+    const downloadTxtBtn = document.getElementById("downloadTxtBtn");
+    const downloadHtmlBtn = document.getElementById("downloadHtmlBtn");
+    const externalSourceLink = document.getElementById("externalSourceLink");
+    const fontDecreaseBtn = document.getElementById("fontDecreaseBtn");
+    const fontIncreaseBtn = document.getElementById("fontIncreaseBtn");
+    const fontSizeLabel = document.getElementById("fontSizeLabel");
+    const readingProgressBar = document.getElementById("readingProgressBar");
+    const chapterList = document.getElementById("chapterList");
+    const readerPane = document.getElementById("readerPane");
+    const chapterLabel = document.getElementById("chapterLabel");
+    const chapterTitle = document.getElementById("chapterTitle");
+    const chapterBody = document.getElementById("chapterBody");
+    const prevChapterBtn = document.getElementById("prevChapterBtn");
+    const nextChapterBtn = document.getElementById("nextChapterBtn");
+    const chapterCounter = document.getElementById("chapterCounter");
+    const toastContainer = document.getElementById("toastContainer");
+
+    // =========================================================================
+    // 4. UTILITIES (TOASTS, ESCAPE, DOWNLOADS)
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(message, type = "info") {
+      const toast = document.createElement("div");
+      const bg = type === "success"
+        ? "bg-emerald-600 text-white"
+        : "bg-slate-900 dark:bg-slate-800 text-white border border-slate-700";
+      toast.className = `${bg} px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 pointer-events-auto transition-all duration-200`;
+      toast.innerHTML = `<i data-lucide="${type === "success" ? "check-circle-2" : "info"}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
+      toastContainer.appendChild(toast);
+      if (window.lucide) window.lucide.createIcons();
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(6px)";
+        setTimeout(() => toast.remove(), 220);
+      }, 2800);
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      state.downloadsCount += 1;
+      saveStorage("athena_downloads", state.downloadsCount);
+      downloadCountStat.textContent = state.downloadsCount;
+    }
+
+    function downloadBookAsTxt(book) {
+      const lines = [
+        "====================================================================",
+        book.title.toUpperCase(),
+        `Author: ${book.author}`,
+        `Category: ${book.category} | Year: ${book.year}`,
+        `Official Free Edition: ${book.officialUrl}`,
+        "====================================================================",
+        "",
+        "SYNOPSIS:",
+        book.synopsis,
+        ""
+      ];
+      book.chapters.forEach((ch) => {
+        lines.push("--------------------------------------------------------------------");
+        lines.push(ch.title);
+        lines.push("--------------------------------------------------------------------");
+        ch.paragraphs.forEach((p) => {
+          lines.push(p);
+          lines.push("");
+        });
+      });
+      const safeName = book.id.replace(/[^a-z0-9-_]/gi, "_") + ".txt";
+      triggerDownload(safeName, lines.join("\n"), "text/plain;charset=utf-8");
+      showToast(`Downloaded "${book.title}" (.TXT)`, "success");
+    }
+
+    function downloadBookAsHtml(book) {
+      const chaptersHtml = book.chapters.map((ch) => `
+        <section style="margin-bottom: 2.2rem;">
+          <h2 style="font-size: 1.35rem; color: #1e293b; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.4rem;">${escapeHtml(ch.title)}</h2>
+          ${ch.paragraphs.map((p) => `<p style="line-height: 1.75; color: #334155; margin: 1rem 0;">${escapeHtml(p)}</p>`).join("")}
+        </section>
+      `).join("");
+
+      const htmlDoc = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(book.title)} — ${escapeHtml(book.author)}</title>
+</head>
+<body style="font-family: Georgia, serif; max-width: 720px; margin: 3rem auto; padding: 0 1.25rem; background: #fafaf9; color: #0f172a;">
+  <header style="margin-bottom: 2.5rem; border-bottom: 2px solid #4f46e5; padding-bottom: 1.25rem;">
+    <p style="font-family: sans-serif; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; color: #4f46e5; margin: 0 0 0.5rem;">${escapeHtml(book.category)} • ${escapeHtml(book.year)}</p>
+    <h1 style="font-size: 2rem; margin: 0 0 0.4rem;">${escapeHtml(book.title)}</h1>
+    <p style="font-size: 1.1rem; color: #475569; margin: 0 0 0.75rem;">By ${escapeHtml(book.author)}</p>
+    <p style="font-family: sans-serif; font-size: 0.9rem; color: #64748b; margin: 0;">${escapeHtml(book.synopsis)}</p>
+  </header>
+  <main>${chaptersHtml}</main>
+  <footer style="margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; font-family: sans-serif; font-size: 0.8rem; color: #64748b;">
+    Downloaded from Athena Digital Library • Official Edition: <a href="${escapeHtml(book.officialUrl)}">${escapeHtml(book.officialUrl)}</a>
+  </footer>
+</body>
+</html>`;
+
+      const safeName = book.id.replace(/[^a-z0-9-_]/gi, "_") + ".html";
+      triggerDownload(safeName, htmlDoc, "text/html;charset=utf-8");
+      showToast(`Downloaded "${book.title}" (.HTML)`, "success");
+    }
+
+    // =========================================================================
+    // 5. FILTERING, SORTING & RENDERING
+    // =========================================================================
+    function applyTheme() {
+      if (state.darkMode) {
+        htmlEl.classList.add("dark");
+      } else {
+        htmlEl.classList.remove("dark");
+      }
+    }
+
+    function getFilteredBooks() {
+      const q = state.searchQuery.trim().toLowerCase();
+      let list = BOOKS.filter((book) => {
+        const matchesCategory =
+          state.activeCategory === "All"
+            ? true
+            : state.activeCategory === "Saved"
+              ? state.bookmarks.includes(book.id)
+              : book.category === state.activeCategory;
+
+        if (!matchesCategory) return false;
+        if (!q) return true;
+
+        return (
+          book.title.toLowerCase().includes(q) ||
+          book.author.toLowerCase().includes(q) ||
+          book.category.toLowerCase().includes(q) ||
+          book.tags.some((t) => t.toLowerCase().includes(q))
+        );
+      });
+
+      if (state.sortBy === "title-asc") {
+        list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+      } else if (state.sortBy === "author-asc") {
+        list = [...list].sort((a, b) => a.author.localeCompare(b.author));
+      }
+      return list;
+    }
+
+    function renderCategoryTabs() {
+      categoryTabs.innerHTML = CATEGORIES.map((cat) => {
+        const count =
+          cat.id === "All"
+            ? BOOKS.length
+            : cat.id === "Saved"
+              ? state.bookmarks.length
+              : BOOKS.filter((b) => b.category === cat.id).length;
+        const isActive = state.activeCategory === cat.id;
+        const activeClasses = isActive
+          ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+          : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800";
+
+        return `
+          <button
+            type="button"
+            data-category="${escapeHtml(cat.id)}"
+            class="category-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border whitespace-nowrap transition ${activeClasses}"
+          >
+            <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+            <span>${escapeHtml(cat.label)}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[11px] font-semibold ${isActive ? "bg-white/20 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"}">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderBooks() {
+      const filtered = getFilteredBooks();
+      savedCountBadge.textContent = state.bookmarks.length;
+      downloadCountStat.textContent = state.downloadsCount;
+
+      const hasActiveFilters = state.activeCategory !== "All" || state.searchQuery.trim() !== "" || state.sortBy !== "default";
+      resetFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
+      clearSearchBtn.classList.toggle("hidden", state.searchQuery.trim() === "");
+
+      resultsSummary.textContent = `Showing ${filtered.length} of ${BOOKS.length} books${state.activeCategory !== "All" ? ` in "${state.activeCategory}"` : ""}`;
+
+      if (filtered.length === 0) {
+        booksGrid.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+      } else {
+        booksGrid.classList.remove("hidden");
+        emptyState.classList.add("hidden");
+
+        booksGrid.innerHTML = filtered.map((book) => {
+          const isBookmarked = state.bookmarks.includes(book.id);
+          return `
+            <article class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col hover:shadow-lg hover:border-indigo-300 dark:hover:border-indigo-700 transition-all duration-200">
+              <!-- Clickable Book Cover -->
+              <button type="button" data-open-book="${book.id}" class="text-left w-full p-4 bg-gradient-to-br ${book.gradient} text-white book-spine relative h-36 flex flex-col justify-between focus:outline-none">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-black/25 backdrop-blur-sm">${escapeHtml(book.category)}</span>
+                  <span class="text-[11px] font-medium text-white/85">${escapeHtml(book.year)}</span>
+                </div>
+                <div>
+                  <div class="text-base font-bold leading-snug line-clamp-2 group-hover:underline">${escapeHtml(book.title)}</div>
+                  <div class="text-xs text-white/85 mt-0.5 truncate">${escapeHtml(book.author)}</div>
+                </div>
+              </button>
+
+              <!-- Card Body -->
+              <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-1.5">
+                    <button type="button" data-open-book="${book.id}" class="text-left font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100 hover:text-indigo-600 dark:hover:text-indigo-400 transition line-clamp-2">
+                      ${escapeHtml(book.title)}
+                    </button>
+                    <button type="button" data-bookmark="${book.id}" aria-label="Bookmark ${escapeHtml(book.title)}" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition">
+                      <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? "fill-amber-500 text-amber-500" : "text-slate-400"}"></i>
+                    </button>
+                  </div>
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">by ${escapeHtml(book.author)} • ${escapeHtml(book.readTime)}</p>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">${escapeHtml(book.synopsis)}</p>
+                </div>
+
+                <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+                  <button type="button" data-open-book="${book.id}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                    Read Online
+                  </button>
+                  <button type="button" data-quick-download="${book.id}" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Download book (.TXT)">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Save</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function toggleBookmark(bookId) {
+      const idx = state.bookmarks.indexOf(bookId);
+      const book = BOOKS.find((b) => b.id === bookId);
+      if (idx === -1) {
+        state.bookmarks.push(bookId);
+        showToast(`Saved "${book.title}" to your shelf`, "success");
+      } else {
+        state.bookmarks.splice(idx, 1);
+        showToast(`Removed "${book.title}" from your shelf`);
+      }
+      saveStorage("athena_bookmarks", state.bookmarks);
+      renderCategoryTabs();
+      renderBooks();
+      if (state.activeBookId === bookId) {
+        updateModalBookmarkIcon();
+      }
+    }
+
+    // =========================================================================
+    // 6. READER MODAL LOGIC
+    // =========================================================================
+    function updateModalBookmarkIcon() {
+      const isBookmarked = state.bookmarks.includes(state.activeBookId);
+      modalBookmarkBtn.innerHTML = `<i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? "fill-amber-500 text-amber-500" : ""}"></i>`;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function applyReaderAppearance() {
+      chapterBody.style.fontSize = `${state.fontSize}px`;
+      fontSizeLabel.textContent = `${state.fontSize}px`;
+
+      readerPane.classList.remove(
+        "bg-white", "text-slate-800",
+        "bg-amber-50", "text-amber-950",
+        "bg-slate-950", "text-slate-200"
+      );
+
+      if (state.readerTheme === "sepia") {
+        readerPane.classList.add("bg-amber-50", "text-amber-950");
+      } else if (state.readerTheme === "dark") {
+        readerPane.classList.add("bg-slate-950", "text-slate-200");
+      } else {
+        readerPane.classList.add("bg-white", "text-slate-800");
+      }
+
+      document.querySelectorAll(".reader-theme-btn").forEach((btn) => {
+        const active = btn.dataset.readerTheme === state.readerTheme;
+        btn.classList.toggle("bg-indigo-600", active);
+        btn.classList.toggle("text-white", active);
+      });
+    }
+
+    function renderChapterContent() {
+      const book = BOOKS.find((b) => b.id === state.activeBookId);
+      if (!book) return;
+
+      const ch = book.chapters[state.activeChapterIdx];
+      const total = book.chapters.length;
+
+      chapterLabel.textContent = `Chapter ${state.activeChapterIdx + 1} of ${total}`;
+      chapterTitle.textContent = ch.title;
+      chapterBody.innerHTML = ch.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+      chapterCounter.textContent = `${state.activeChapterIdx + 1} / ${total}`;
+
+      const progressPct = Math.round(((state.activeChapterIdx + 1) / total) * 100);
+      readingProgressBar.style.width = `${progressPct}%`;
+
+      prevChapterBtn.disabled = state.activeChapterIdx === 0;
+      nextChapterBtn.disabled = state.activeChapterIdx === total - 1;
+
+      chapterList.innerHTML = book.chapters.map((item, idx) => {
+        const active = idx === state.activeChapterIdx;
+        return `
+          <button
+            type="button"
+            data-chapter-idx="${idx}"
+            class="text-left px-3 py-2 rounded-xl text-xs font-medium transition whitespace-nowrap md:whitespace-normal ${
+              active
+                ? "bg-indigo-600 text-white shadow-sm"
+                : "text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800"
+            }"
+          >
+            ${escapeHtml(item.title)}
+          </button>
+        `;
+      }).join("");
+
+      readerPane.scrollTop = 0;
+      applyReaderAppearance();
+    }
+
+    function openReaderModal(bookId) {
+      const book = BOOKS.find((b) => b.id === bookId);
+      if (!book) return;
+
+      state.activeBookId = bookId;
+      state.activeChapterIdx = 0;
+      state.readerTheme = state.darkMode ? "dark" : "light";
+
+      modalBookTitle.textContent = book.title;
+      modalBookAuthor.textContent = `by ${book.author}`;
+      modalCategoryBadge.textContent = book.category;
+      modalCategoryBadge.className = `inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${book.badgeClass}`;
+      modalMetaInfo.textContent = `${book.year} • ${book.readTime} read`;
+      externalSourceLink.href = book.officialUrl;
+
+      updateModalBookmarkIcon();
+      renderChapterContent();
+
+      readerModal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeReaderModal() {
+      readerModal.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+      state.activeBookId = null;
+    }
+
+    // =========================================================================
+    // 7. EVENT LISTENERS
+    // =========================================================================
+    themeToggleBtn.addEventListener("click", () => {
+      state.darkMode = !state.darkMode;
+      saveStorage("athena_dark_mode", state.darkMode);
+      applyTheme();
+    });
+
+    savedShelfQuickBtn.addEventListener("click", () => {
+      state.activeCategory = state.activeCategory === "Saved" ? "All" : "Saved";
+      renderCategoryTabs();
+      renderBooks();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderBooks();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      state.searchQuery = "";
+      searchInput.value = "";
+      renderBooks();
+      searchInput.focus();
+    });
+
+    sortSelect.addEventListener("change", (e) => {
+      state.sortBy = e.target.value;
+      renderBooks();
+    });
+
+    function resetAllFilters() {
+      state.activeCategory = "All";
+      state.searchQuery = "";
+      state.sortBy = "default";
+      searchInput.value = "";
+      sortSelect.value = "default";
+      renderCategoryTabs();
+      renderBooks();
+    }
+
+    resetFiltersBtn.addEventListener("click", resetAllFilters);
+    emptyResetBtn.addEventListener("click", resetAllFilters);
+
+    categoryTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-category]");
+      if (!btn) return;
+      state.activeCategory = btn.dataset.category;
+      renderCategoryTabs();
+      renderBooks();
+    });
+
+    booksGrid.addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-open-book]");
+      if (openBtn) {
+        openReaderModal(openBtn.dataset.openBook);
+        return;
+      }
+      const bookmarkBtn = e.target.closest("[data-bookmark]");
+      if (bookmarkBtn) {
+        toggleBookmark(bookmarkBtn.dataset.bookmark);
+        return;
+      }
+      const dlBtn = e.target.closest("[data-quick-download]");
+      if (dlBtn) {
+        const book = BOOKS.find((b) => b.id === dlBtn.dataset.quickDownload);
+        if (book) downloadBookAsTxt(book);
+      }
+    });
+
+    closeModalBtn.addEventListener("click", closeReaderModal);
+    readerModal.addEventListener("click", (e) => {
+      if (e.target === readerModal) closeReaderModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && state.activeBookId) {
+        closeReaderModal();
+      }
+    });
+
+    modalBookmarkBtn.addEventListener("click", () => {
+      if (state.activeBookId) toggleBookmark(state.activeBookId);
+    });
+
+    downloadTxtBtn.addEventListener("click", () => {
+      const book = BOOKS.find((b) => b.id === state.activeBookId);
+      if (book) downloadBookAsTxt(book);
+    });
+
+    downloadHtmlBtn.addEventListener("click", () => {
+      const book = BOOKS.find((b) => b.id === state.activeBookId);
+      if (book) downloadBookAsHtml(book);
+    });
+
+    chapterList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-chapter-idx]");
+      if (!btn) return;
+      state.activeChapterIdx = Number(btn.dataset.chapterIdx);
+      renderChapterContent();
+    });
+
+    prevChapterBtn.addEventListener("click", () => {
+      if (state.activeChapterIdx > 0) {
+        state.activeChapterIdx -= 1;
+        renderChapterContent();
+      }
+    });
+
+    nextChapterBtn.addEventListener("click", () => {
+      const book = BOOKS.find((b) => b.id === state.activeBookId);
+      if (book && state.activeChapterIdx < book.chapters.length - 1) {
+        state.activeChapterIdx += 1;
+        renderChapterContent();
+      }
+    });
+
+    fontDecreaseBtn.addEventListener("click", () => {
+      if (state.fontSize > 14) {
+        state.fontSize -= 2;
+        applyReaderAppearance();
+      }
+    });
+
+    fontIncreaseBtn.addEventListener("click", () => {
+      if (state.fontSize < 22) {
+        state.fontSize += 2;
+        applyReaderAppearance();
+      }
+    });
+
+    document.querySelectorAll(".reader-theme-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.readerTheme = btn.dataset.readerTheme;
+        applyReaderAppearance();
+      });
+    });
+
+    // =========================================================================
+    // 8. INITIALIZE APP
+    // =========================================================================
+    applyTheme();
+    renderCategoryTabs();
+    renderBooks();
+  </script>
+</body>
+</html>
